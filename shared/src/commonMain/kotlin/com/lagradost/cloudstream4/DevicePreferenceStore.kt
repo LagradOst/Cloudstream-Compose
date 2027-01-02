@@ -12,7 +12,9 @@ import com.mihon.common.preference.PreferenceStore
 import com.mihon.common.preference.getEnum
 import com.mihon.common.preference.getEnumSet
 import com.mihon.common.preference.getJson
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentSet
 
 @Composable
@@ -91,12 +93,12 @@ class GeneralData internal constructor(
     val autoSelectSubtitles = preferences.getJson("subs_auto_select", "en")
     val pinnedProviders = preferences.getObjectFromString(
         "user_pinned_providers",
-        persistentSetOf<String>(),
+        persistentListOf(),
         serializer = { obj ->
             obj.toTypedArray().toJsonLiteral()
         },
         deserializer = { json ->
-            parseJson<Array<String>>(json).toPersistentSet()
+            parseJson<Array<String>>(json).toPersistentList()
         })
 }
 

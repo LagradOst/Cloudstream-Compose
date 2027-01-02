@@ -200,7 +200,11 @@ object SortByPin : Comparator<ImmutableAPI> {
         if (p1 == null) return 1
 
         return if (p0.isPinned == p1.isPinned) {
-            sortByName.compare(p0, p1)
+            if (p0.isPinned) {
+                p0.pinnedPosition.compareTo(p1.pinnedPosition)
+            } else {
+                sortByName.compare(p0, p1)
+            }
         } else if (p0.isPinned) {
             -1
         } else {
@@ -330,10 +334,13 @@ data class ImmutableAPI(
     val sourcePlugin: String? = null,
     val language: String,
     val supportedTypes: PersistentSet<TvType>,
-    val isPinned: Boolean,
+    /** Pin order matters */
+    val pinnedPosition: Int,
     val hasMainPage: Boolean,
     override val uuid: Uuid = Uuid.random()
-) : UniqueItem
+) : UniqueItem {
+    val isPinned: Boolean = pinnedPosition != -1
+}
 
 @OptIn(FlowPreview::class)
 class HomeViewModel(val repository: PlatformRepository, val db: Database) :
@@ -449,7 +456,7 @@ class HomeViewModel(val repository: PlatformRepository, val db: Database) :
 
             is AddPin -> {
                 updatePin {
-                    adding(action.name)
+                    addingAt(0, action.name)
                 }
             }
 
@@ -601,7 +608,7 @@ class HomeViewModel(val repository: PlatformRepository, val db: Database) :
         bookmarks[accountIndex]?.data[id]?.bookmark ?: BOOKMARK_COUNT
     }
 
-    private fun updatePin(updater: PersistentSet<String>.() -> PersistentSet<String>) {
+    private fun updatePin(updater: PersistentList<String>.() -> PersistentList<String>) {
         val pinnedSet = updater(db.general.pinnedProviders.get())
         db.general.pinnedProviders.set(pinnedSet)
         updateState {
@@ -609,7 +616,9 @@ class HomeViewModel(val repository: PlatformRepository, val db: Database) :
                 selectAPIDialog = selectAPIDialog?.copy(
                     data = selectAPIDialog.data.setTo(
                         newData = selectAPIDialog.data.data.mapValues { (_, value) ->
-                            value.copy(isPinned = pinnedSet.contains(value.name))
+                            value.copy(
+                                pinnedPosition = pinnedSet.indexOf(value.name)
+                            )
                         }.toPersistentMap()
                     )
                 )
@@ -985,40 +994,45 @@ class HomeViewModel(val repository: PlatformRepository, val db: Database) :
             // If page > 1 then we only append to the end
             updateState {
                 if (activeApi != apiName) return@updateState this // Sanity check
-                copy(isLoading = false, error = null, errorDialog = null, rows = rows.setTo(rows.data.mutate { edit ->
-                    var containsTheRequest = false
-                    response.forEach { list ->
-                        list?.items?.forEach { item ->
-                            containsTheRequest = containsTheRequest || item.name == name
+                copy(
+                    isLoading = false,
+                    error = null,
+                    errorDialog = null,
+                    rows = rows.setTo(rows.data.mutate { edit ->
+                        var containsTheRequest = false
+                        response.forEach { list ->
+                            list?.items?.forEach { item ->
+                                containsTheRequest = containsTheRequest || item.name == name
 
-                            // Give a warning here? This is inside a updateState so it is a bad idea to push an effect :/
-                            val current = edit[item.name] ?: return@forEach
+                                // Give a warning here? This is inside a updateState so it is a bad idea to push an effect :/
+                                val current = edit[item.name] ?: return@forEach
 
-                            // Give a warning if (page != current.page + 1) ? This is caused by bad extension code
-                            edit[item.name] = current.copy(
-                                page = nextPage,
-                                hasNext = list.hasNext,
-                                isLoading = false,
-                                // The old behavior did distinct here, the new behavior just adds it here
-                                // as it makes it more consistent for extension devs, they should not rely on this behavior
-                                //
-                                // This ImmutableSearchResponse::from can be moved out of the updateState, but it should not be an issue
-                                items = current.items.addingAll(
-                                    item.list.map(
-                                        ImmutableSearchResponse::from
+                                // Give a warning if (page != current.page + 1) ? This is caused by bad extension code
+                                edit[item.name] = current.copy(
+                                    page = nextPage,
+                                    hasNext = list.hasNext,
+                                    isLoading = false,
+                                    // The old behavior did distinct here, the new behavior just adds it here
+                                    // as it makes it more consistent for extension devs, they should not rely on this behavior
+                                    //
+                                    // This ImmutableSearchResponse::from can be moved out of the updateState, but it should not be an issue
+                                    items = current.items.addingAll(
+                                        item.list.map(
+                                            ImmutableSearchResponse::from
+                                        )
                                     )
                                 )
-                            )
+                            }
                         }
-                    }
 
-                    // Just in case the item does not contain it, mark it as a failure to prevent more requests
-                    if (!containsTheRequest) {
-                        edit[name]?.let { current ->
-                            edit[name] = current.copy(hasNext = false, isLoading = false)
+                        // Just in case the item does not contain it, mark it as a failure to prevent more requests
+                        if (!containsTheRequest) {
+                            edit[name]?.let { current ->
+                                edit[name] = current.copy(hasNext = false, isLoading = false)
+                            }
                         }
-                    }
-                }))
+                    })
+                )
             }
         }
     }
