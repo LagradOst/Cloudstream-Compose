@@ -712,7 +712,6 @@
     <string name="show_cast_in_details">Mostrar panel de reparto</string>
     <string name="extra_brightness_settings">Atenuación extra</string>
     <string name="extra_brightness_settings_des">Active el filtro de atenuación cuando se supere el 100 % de brillo de la pantalla</string>
-    <string name="extra_brightness_key">atenuación_extra_activado</string>
     <string name="video_info">Información del archivo multimedia</string>
     <string name="source_name">Nombre de origen</string>
     <string name="download_queue">Cola de descarga</string>

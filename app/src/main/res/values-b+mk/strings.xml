@@ -709,7 +709,6 @@
     <string name="queue_empty_message">Моментално нема преземања во редицата.</string>
     <string name="extra_brightness_settings">Дополнителна осветленост</string>
     <string name="extra_brightness_settings_des">Овозможи филтер за осветленост кога ќе се надмине 100% осветленост на екранот</string>
-    <string name="extra_brightness_key">овозможена_дополнителна_осветленост</string>
     <string name="search_suggestions">Предлози за пребарување</string>
     <string name="search_suggestions_des">Прикажувај предлози за пребарување додека пишуваш</string>
     <string name="clear_suggestions">Исчисти предлози</string>

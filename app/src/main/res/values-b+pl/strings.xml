@@ -717,7 +717,6 @@
     <string name="video_info">Informacje o multimediach</string>
     <string name="extra_brightness_settings">Dodatkowa jasność</string>
     <string name="extra_brightness_settings_des">Włącz filtr jasności, gdy jasność wyświetlacza przekroczy 100%</string>
-    <string name="extra_brightness_key">Włączono dodatkową jasność</string>
     <string name="download_queue">Kolejka pobierania</string>
     <string name="queue_empty_message">Obecnie nie ma żadnych plików do pobrania w kolejce.</string>
     <string name="download_all">Pobierz wszystkie</string>

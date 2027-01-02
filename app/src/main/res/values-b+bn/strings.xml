@@ -401,7 +401,6 @@
     <string name="tv_layout_clock_settings">লাইভ ঘড়ি দেখান</string>
     <string name="tv_layout_clock_settings_des">পর্দার উপরের অংশে লাইভ ঘড়ি দেখায়। হোমপেজ ও প্লেয়ারে প্রযোজ্য</string>
     <string name="login_format" formatted="true">%1$s %2$s</string>
-    <string name="extra_brightness_key">অতিরিক্ত_উজ্জ্বলতা_সক্রিয়</string>
     <string name="auth_locally">স্থানীয়ভাবে ব্যবহারকারী যাচাই</string>
     <string name="add_sync">ট্র্যাকিং যোগ করা</string>
     <string name="upload_sync">সমন্বয়</string>

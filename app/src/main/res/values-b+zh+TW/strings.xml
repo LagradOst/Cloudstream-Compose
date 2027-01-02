@@ -658,7 +658,6 @@
     <string name="queue_empty_message">目前佇列中無下載影片。</string>
     <string name="extra_brightness_settings">額外亮度</string>
     <string name="extra_brightness_settings_des">超過100%亮度時開啟亮度調整</string>
-    <string name="extra_brightness_key">已開啟額外亮度</string>
     <string name="search_suggestions">搜尋建議</string>
     <string name="search_suggestions_des">輸入時顯示搜尋建議</string>
     <string name="clear_suggestions">清除建議</string>

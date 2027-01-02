@@ -641,7 +641,6 @@
     <string name="queue_empty_message">Er staan momenteel geen downloads in de wachtrij.</string>
     <string name="extra_brightness_settings">Extra helderheid</string>
     <string name="extra_brightness_settings_des">Schakel het helderheidsfilter in zodra de schermhelderheid boven 100% komt</string>
-    <string name="extra_brightness_key">extra_helderheid_ingeschakeld</string>
     <string name="search_suggestions">Zoeksuggesties</string>
     <string name="search_suggestions_des">Zoeksuggesties laten zien tijdens het typen</string>
     <string name="clear_suggestions">Suggesties verwijderen</string>

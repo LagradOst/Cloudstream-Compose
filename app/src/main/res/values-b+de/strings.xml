@@ -711,7 +711,6 @@
     <string name="clear_suggestions">Empfehlungen löschen</string>
     <string name="extra_brightness_settings">Zusätzliche Helligkeit</string>
     <string name="extra_brightness_settings_des">Aktiviere Helligkeitsfilter, wenn 100% Bildschirmhelligkeit überschritten ist</string>
-    <string name="extra_brightness_key">Erhöhte Helligkeit aktiviert</string>
     <string name="show_cast_in_details">Zeige Cast-Panel</string>
     <string name="video_info">Mediainfo</string>
     <string name="source_name">Quellname</string>

@@ -462,7 +462,6 @@
     <string name="result_search_tooltip">Vyhľadávanie v iných rozšíreniach</string>
     <string name="extra_brightness_settings">Extra Jas</string>
     <string name="extra_brightness_settings_des">Spustiť filter jasu, keď je prekročený 100% jas displeja</string>
-    <string name="extra_brightness_key">extra_jas_zapnuty</string>
     <string name="search_suggestions">Návrhy vyhľadávania</string>
     <string name="search_suggestions_des">Zobraziť návrhy vyhľadávania pri písaní</string>
     <string name="clear_suggestions">Vyčistiť Návrhy</string>

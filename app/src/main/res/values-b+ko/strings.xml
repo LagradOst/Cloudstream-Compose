@@ -728,7 +728,6 @@
     <string name="source_priority">소스 우선순위</string>
     <string name="overscan_settings">오버스캔(화면 경계) 설정</string>
     <string name="action_reload">새로고침</string>
-    <string name="extra_brightness_key">최대 밝기 확장 활성화</string>
     <string name="show_player_metadata_overlay">플레이어에 메타데이터 오버레이 표시</string>
     <string name="video_singular">비디오</string>
     <string name="skip_type_preview">프리뷰</string>

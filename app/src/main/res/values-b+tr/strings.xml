@@ -726,7 +726,6 @@
     <string name="show_cast_in_details">Yayın panelini göster</string>
     <string name="extra_brightness_settings">Ekstra parlaklık</string>
     <string name="extra_brightness_settings_des">Görüntü parlaklığı %100\'ü geçerse parlaklık filtresini aktifleştir</string>
-    <string name="extra_brightness_key">Ekstra parlaklık aktifleştirildi</string>
     <string name="video_info">Medya bilgisi</string>
     <string name="source_name">Kaynağın adı</string>
     <string name="download_queue">İndirme kuyruğu</string>
