@@ -14,10 +14,14 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -35,7 +39,9 @@ import com.lagradost.cloudstream3.utils.GitInfo.currentCommitHash
 import com.lagradost.cloudstream3.utils.parseMarkdown
 import com.lagradost.cloudstream4.compose.BlackButton
 import com.lagradost.cloudstream4.compose.Screen
+import com.lagradost.cloudstream4.compose.TV
 import com.lagradost.cloudstream4.compose.WhiteButton
+import com.lagradost.cloudstream4.compose.isLayout
 import com.lagradost.cloudstream4.rememberAppSettings
 import com.lagradost.cloudstream4.viewmodels.GithubAction
 import com.lagradost.cloudstream4.viewmodels.GithubAction.AutoSearchForUpdate
@@ -100,6 +106,23 @@ object MainActivityScreen : Screen {
         val confirmButton: @Composable () -> Unit
         val dismissButton: @Composable () -> Unit
         val cancelable: Boolean
+        val defaultFocusRequester = remember { FocusRequester() }
+
+        val isTv = isLayout(TV)
+
+        /**
+         * Each time we change the dialog type,
+         * we want to refocus,
+         * as otherwise the focus gets lost as the defaultFocusRequester changes nodes
+         * */
+        LaunchedEffect(dialog.state::class) {
+            /**
+             * Focus is only a thing on TV, as emulators have a mouse
+             * */
+            if(isTv) {
+                defaultFocusRequester.requestFocus()
+            }
+        }
 
         when (val state = dialog.state) {
             is GithubUpdateDialogState.Error -> {
@@ -117,7 +140,7 @@ object MainActivityScreen : Screen {
                 dismissButton = {
                     BlackButton(text = stringResource(R.string.ok), onClick = {
                         onAction(Dismiss)
-                    })
+                    }, modifier = Modifier.focusRequester(defaultFocusRequester))
                 }
             }
 
@@ -138,7 +161,7 @@ object MainActivityScreen : Screen {
                 dismissButton = {
                     BlackButton(text = stringResource(R.string.cancel), onClick = {
                         onAction(Dismiss)
-                    })
+                    }, modifier = Modifier.focusRequester(defaultFocusRequester))
                 }
             }
 
@@ -152,7 +175,7 @@ object MainActivityScreen : Screen {
                 confirmButton = {
                     WhiteButton(text = stringResource(R.string.ok), onClick = {
                         onAction(Dismiss)
-                    })
+                    }, modifier = Modifier.focusRequester(defaultFocusRequester))
                 }
                 dismissButton = {}
             }
@@ -182,7 +205,7 @@ object MainActivityScreen : Screen {
                     })
                     BlackButton(text = stringResource(R.string.cancel), onClick = {
                         onAction(Dismiss)
-                    })
+                    }, modifier = Modifier.focusRequester(defaultFocusRequester))
                 }
             }
 
@@ -244,7 +267,7 @@ object MainActivityScreen : Screen {
                 dismissButton = {
                     BlackButton(text = stringResource(R.string.cancel), onClick = {
                         onAction(Dismiss)
-                    })
+                    }, modifier = Modifier.focusRequester(defaultFocusRequester))
                 }
             }
         }
