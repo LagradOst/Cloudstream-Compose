@@ -725,7 +725,6 @@
     <string name="queue_empty_message">Não há itens na fila para download.</string>
     <string name="extra_brightness_settings">Brilho extra</string>
     <string name="extra_brightness_settings_des">Ativar filtro de claridade ao exceder 100% do brilho do display</string>
-    <string name="extra_brightness_key">brilho_extra_ativado</string>
     <string name="search_suggestions">Sugestões de Busca</string>
     <string name="search_suggestions_des">Exibir sugestões de pesquisa durante a digitação</string>
     <string name="clear_suggestions">Limpar Sugestões</string>

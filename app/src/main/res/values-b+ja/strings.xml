@@ -714,7 +714,6 @@
     <string name="video_info">メディア情報</string>
     <string name="extra_brightness_settings">追加の輝度設定</string>
     <string name="extra_brightness_settings_des">画面の輝度が100%を超えた場合に輝度フィルターを有効にします</string>
-    <string name="extra_brightness_key">追加の輝度を有効化</string>
     <string name="download_queue">ダウンロードキュー</string>
     <string name="queue_empty_message">現在、ダウンロードキューは空です。</string>
     <string name="download_all">すべてダウンロード</string>

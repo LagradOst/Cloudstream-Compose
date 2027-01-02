@@ -722,7 +722,6 @@
     <string name="top_right">Gore desno</string>
     <string name="extra_brightness_settings">Dodatna svjetlina</string>
     <string name="extra_brightness_settings_des">Uključi filtar svjetline kada se prekorači 100 % svjetline ekrana</string>
-    <string name="extra_brightness_key">dodatna_svjetlina_uključena</string>
     <string name="search_suggestions">Prijedlozi za pretraživanje</string>
     <string name="search_suggestions_des">Prikaži prijedloge za pretraživanje tijekom tipkanja</string>
     <string name="clear_suggestions">Izbriši prijedloge</string>

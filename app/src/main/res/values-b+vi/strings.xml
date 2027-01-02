@@ -743,7 +743,6 @@
     <plurals name="downloads_queued">
         <item quantity="other">%d tải xuống đang chờ</item>
     </plurals>
-    <string name="extra_brightness_key">Đã bật độ sáng bổ sung</string>
     <string name="show_player_metadata_overlay">Hiển thị lớp phủ siêu dữ liệu trình phát</string>
     <string name="player_is_live">Trực tiếp</string>
     <string name="video_singular">Video</string>

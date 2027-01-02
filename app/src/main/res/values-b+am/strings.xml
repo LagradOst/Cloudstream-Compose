@@ -158,7 +158,6 @@
     <string name="use_system_brightness_settings_des">ክጨለማ ሽፋን ይልቅ የስልኮን የብርሃን መጠን በማጫወቻው ውስጥ ይጠቀሙ</string>
     <string name="extra_brightness_settings">ተጨማሪ ብርሃን</string>
     <string name="extra_brightness_settings_des">የማሳያው ብርሃን ከ100% ሲያልፍ የብርሃን ማጣሪያን ያብሩ</string>
-    <string name="extra_brightness_key">ተጨማሪ ብርሃን በርቷል</string>
     <string name="episode_sync_settings">የእይታ ሂደትን ያዘምኑ</string>
     <string name="episode_sync_settings_des">የአሁኑን ክፍል ከደረሱበት ሁኔታ ጋር በራሱ ያመሳስሉ</string>
     <string name="restore_settings">ከምትኬ (backup) ላይ መረጃን ይመልሱ</string>

@@ -612,7 +612,6 @@
     <string name="torrent_preferred_media">Iespējojiet torrentu Iestatījumi/Pakalpojumu sniedzēji/Vēlamie multimediji sadaļā</string>
     <string name="subscribe_tooltip">Paziņojums par jaunu epizodi</string>
     <string name="extra_brightness_settings">Papildu spilgtums</string>
-    <string name="extra_brightness_key">Papildu spilgtums iespējots</string>
     <string name="search_suggestions">Meklēšanas ieteikumi</string>
     <string name="reload_provider">Pārlādēt pakalpojumu sniedzēju</string>
     <string name="player_is_live">Tiešraide</string>

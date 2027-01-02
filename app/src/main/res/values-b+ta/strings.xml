@@ -679,7 +679,6 @@
     <string name="queue_empty_message">தற்போது வரிசைப்படுத்தப்பட்ட பதிவிறக்கங்கள் எதுவும் இல்லை.</string>
     <string name="extra_brightness_settings">கூடுதல் ஒளி</string>
     <string name="extra_brightness_settings_des">100% காட்சி பிரகாசத்தை மீறும் போது பிரகாச வடிப்பானை இயக்கவும்</string>
-    <string name="extra_brightness_key">கூடுதல்_பிரகாசம்_செயல்படுத்தப்பட்டது</string>
     <string name="search_suggestions">தேடல் பரிந்துரைகள்</string>
     <string name="search_suggestions_des">தட்டச்சு செய்யும் போது தேடல் பரிந்துரைகளைக் காட்டு</string>
     <string name="clear_suggestions">தெளிவான பரிந்துரைகள்</string>
