@@ -560,13 +560,13 @@ fun Preview() {
                             name = "movie api",
                             language = "en",
                             supportedTypes = persistentSetOf(TvType.Movie),
-                            isPinned = true,
+                            pinnedPosition = 0,
                             hasMainPage = true,
                         ), ImmutableAPI(
                             name = "series api",
                             language = "en",
                             supportedTypes = persistentSetOf(TvType.TvSeries),
-                            isPinned = false,
+                            pinnedPosition = 1,
                             hasMainPage = true,
                         )
                     ).associateBy { it.uuid }.toPersistentMap(),
